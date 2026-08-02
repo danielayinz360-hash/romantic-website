@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Just For You ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4e8a,#ff89b5,#ffd1dc);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+.container{
+padding:50px 20px;
+max-width:900px;
+margin:auto;
+}
+
+h1{
+font-size:55px;
+animation:glow 2s infinite alternate;
+margin-bottom:20px;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px hotpink,0 0 50px deeppink;}
+}
+
+.subtitle{
+font-size:22px;
+margin-bottom:30px;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+margin:20px auto;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+ul{
+list-style:none;
+}
+
+li{
+margin:12px;
+font-size:18px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff2b7a;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+margin:10px;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ffe6ef;
+}
+
+#message{
+margin-top:25px;
+font-size:28px;
+font-weight:bold;
+display:none;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.heart{
+position:fixed;
+font-size:22px;
+animation:float 10s linear infinite;
+opacity:.8;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+footer{
+margin:40px;
+font-size:18px;
+opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ For Someone Special ❤️</h1>
+
+<p class="subtitle">
+Every heartbeat reminds me of you.
+</p>
+
+<div class="card">
+<h2>💌 A Letter</h2>
+
+<p>
+You make ordinary moments feel magical.
+Your smile brightens even the darkest days,
+and every memory we create becomes one I'll
+treasure forever.
+
+Thank you for simply being you.
+❤️
+</p>
+</div>
+
+<div class="card">
+<h2>🌹 10 Reasons Why You're Amazing</h2>
+
+<ul>
+<li>❤️ Your smile lights up my world.</li>
+<li>❤️ You make me laugh.</li>
+<li>❤️ You believe in me.</li>
+<li>❤️ You're beautiful inside and out.</li>
+<li>❤️ You're incredibly kind.</li>
+<li>❤️ Every moment with you is unforgettable.</li>
+<li>❤️ You make life more exciting.</li>
+<li>❤️ Your voice makes me smile.</li>
+<li>❤️ You inspire me to be better.</li>
+<li>❤️ Because you're simply you.</li>
+</ul>
+</div>
+
+<button onclick="showLove()">💖 Click Me 💖</button>
+
+<button onclick="playMusic()">🎵 Play Music</button>
+
+<div id="message">
+I Love You More Than Words Can Say ❤️🥹
+</div>
+
+<audio id="song">
+<source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<footer>
+Made with ❤️ Just For You
+</footer>
+
+</div>
+
+<script>
+
+function showLove(){
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<60;i++){
+createHeart();
+}
+}
+
+function playMusic(){
+document.getElementById("song").play();
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💖","💕","💘","💝"][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+heart.style.fontSize=(Math.random()*25+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,600);
+
+</script>
+
+</body>
+</html>
